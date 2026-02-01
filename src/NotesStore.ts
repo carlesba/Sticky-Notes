@@ -87,6 +87,11 @@ export class NotesStore {
     this.emitChange();
   }
 
+  setCurrentColor(color: Color) {
+    this._currentColor = color;
+    this.emitChange();
+  }
+
   setColor(id: string, color: Color) {
     this._currentColor = color;
     this.updateNote(id, (n) => ({ ...n, color }));

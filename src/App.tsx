@@ -1,6 +1,7 @@
 import "./index.css";
 import { NotesStore } from "./NotesStore";
 import { NotesStoreContext } from "./useNotesStore";
+import { ColorPicker } from "./ColorPicker";
 import { StickyNotes } from "./StickyNotes";
 
 const STORAGE_KEY = "sticky-notes";
@@ -30,9 +31,12 @@ export function App() {
   return (
     <NotesStoreContext value={store}>
       <div className="h-screen flex flex-col gap-2">
-        <h1 className="mx-2 font-bold text-xl flex items-center">
-          Sticky Notes
-        </h1>
+        <div className="flex justify-between items-center px-4">
+          <h1 className="mx-2 font-bold text-xl flex items-center gap-3">
+            Sticky Notes
+          </h1>
+          <ColorPicker />
+        </div>
         <div className="relative overflow-hidden flex-1 min-h-0">
           <StickyNotes />
         </div>
