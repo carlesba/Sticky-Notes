@@ -6,10 +6,18 @@ const colorClasses: Record<Color, string> = {
   blue: "bg-sky-100",
 };
 
+export const focusOnNote = (id: string) => {
+  const element = document.querySelector<HTMLTextAreaElement>(
+    `[data-noteid="${id}"] textarea`,
+  );
+  element?.focus();
+};
+
 export function NoteView(props: { id: string }) {
   const note = useNoteStore((s) => s.noteFromId(props.id));
   return (
     <div
+      data-noteid={props.id}
       className={`absolute p-4 shadow-md ${colorClasses[note.color]}`}
       style={{
         top: note.frame.position.y,

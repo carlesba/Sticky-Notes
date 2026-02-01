@@ -1,6 +1,6 @@
 import { generateId } from "./Id";
 import { NotesBoard } from "./NotesBoard";
-import { NoteView } from "./NoteView";
+import { NoteView, focusOnNote } from "./NoteView";
 import { createNote, useNoteStore } from "./useNotesStore";
 
 export function StickyNotes() {
@@ -10,6 +10,9 @@ export function StickyNotes() {
       onCreateNote={(position) => {
         const id = generateId();
         createNote(id, position);
+        setTimeout(() => {
+          focusOnNote(id);
+        }, 200);
       }}
     >
       {ids.map((id) => (
