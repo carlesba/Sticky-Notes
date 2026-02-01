@@ -9,6 +9,7 @@ export function NotesBoard(props: {
     <div
       className="h-full w-full bg-gray-200 p-3"
       onDoubleClick={(event) => {
+        if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
         const x = event.clientX - rect.left;
         const y = event.clientY - rect.top;
