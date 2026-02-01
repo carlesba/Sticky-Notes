@@ -6,6 +6,7 @@ export const DropArea = (props: {
   width: string | number;
   height: string | number;
   children?: ReactNode;
+  snapDistance?: number;
   onActiveChange?: (active: boolean) => void;
 }) => {
   const elRef = useRef<HTMLDivElement>(null);
@@ -43,11 +44,12 @@ export const DropArea = (props: {
       }
 
       const rect = el.getBoundingClientRect();
+      const m = props.snapDistance ?? 0;
       const isOver =
-        cursor.x >= rect.left &&
-        cursor.x <= rect.right &&
-        cursor.y >= rect.top &&
-        cursor.y <= rect.bottom;
+        cursor.x >= rect.left - m &&
+        cursor.x <= rect.right + m &&
+        cursor.y >= rect.top - m &&
+        cursor.y <= rect.bottom + m;
 
       if (isOver && !wasOverRef.current) {
         wasOverRef.current = true;

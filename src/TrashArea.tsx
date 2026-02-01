@@ -14,6 +14,7 @@ export const TrashArea = () => {
         id="trash"
         width="100%"
         height={100}
+        snapDistance={50}
         onActiveChange={onActiveChange}
       >
         <div className="flex items-center justify-center w-full h-full text-lg text-gray-500 select-none">
