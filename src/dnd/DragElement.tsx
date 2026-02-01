@@ -19,6 +19,7 @@ export const DragElement = (props: {
     if (!dragging.current) {
       const dx = Math.abs(e.clientX - originRef.current.x);
       const dy = Math.abs(e.clientY - originRef.current.y);
+      // avoid accidental moves
       if (dx < 3 && dy < 3) return;
       dragging.current = true;
     }
@@ -27,21 +28,28 @@ export const DragElement = (props: {
     deltaRef.current = { x: dx, y: dy };
     store.drag({ x: e.clientX, y: e.clientY });
     if (elRef.current) {
-      elRef.current.style.transform = `translate(${dx}px, ${dy}px)`;
+      // update position without re-render
+      // using 3d to boosts performance
+      elRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0px)`;
     }
   }, []);
 
   const onMouseUp = useCallback(() => {
     if (elRef.current) {
-      elRef.current.style.transform = "";
+      // reset to initial position
+      elRef.current.style.transform = "translate3d(0px, 0px, 0px)";
     }
     if (dragging.current) {
       const areaId = store.hoveredDropAreaId;
+      // report onDrop callback
       onDropRef.current(deltaRef.current, areaId);
     }
+    // cleanup refs
     dragging.current = false;
     deltaRef.current = { x: 0, y: 0 };
+    // report drop to store for cleanup
     store.drop();
+    // cleanup listeners
     document.removeEventListener("mousemove", onMouseMove);
     document.removeEventListener("mouseup", onMouseUp);
   }, [onMouseMove]);
@@ -56,13 +64,18 @@ export const DragElement = (props: {
 
   useEffect(() => {
     return () => {
+      // unregister callbacks in case of onmount
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseup", onMouseUp);
     };
   }, [onMouseMove, onMouseUp]);
 
   return (
-    <div ref={elRef} onMouseDown={onMouseDown} className="cursor-grab active:cursor-grabbing">
+    <div
+      ref={elRef}
+      onMouseDown={onMouseDown}
+      className="cursor-grab active:cursor-grabbing"
+    >
       {props.children}
     </div>
   );
