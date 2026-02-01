@@ -1,5 +1,37 @@
 import { generateId } from "./Id";
+import type { Color, Note } from "./Notes";
 import { useNotesState } from "./useNotesState";
+
+const colorClasses: Record<Color, string> = {
+  yellow: "bg-amber-100",
+  blue: "bg-sky-100",
+};
+
+function DisplayNote({
+  note,
+  onContentChange,
+}: {
+  note: Note;
+  onContentChange: (content: string) => void;
+}) {
+  return (
+    <div
+      className={`absolute p-4 shadow-md ${colorClasses[note.color]}`}
+      style={{
+        top: note.frame.position.y,
+        left: note.frame.position.x,
+        width: note.frame.size.width,
+        minHeight: note.frame.size.height,
+      }}
+    >
+      <textarea
+        className="w-full h-full min-h-full bg-transparent resize-none outline-none p-2 field-sizing-content"
+        value={note.content}
+        onChange={(e) => onContentChange(e.target.value)}
+      />
+    </div>
+  );
+}
 
 export function StickyNotes() {
   const notesState = useNotesState(generateId);
@@ -22,19 +54,11 @@ export function StickyNotes() {
       {notesState.ids.map((id) => {
         const note = notesState.fromId(id)!;
         return (
-          <div
+          <DisplayNote
             key={id}
-            style={{
-              position: "absolute",
-              top: note.frame.position.y,
-              left: note.frame.position.x,
-              width: note.frame.size.width,
-              height: note.frame.size.height,
-              backgroundColor: note.color,
-            }}
-          >
-            {id}
-          </div>
+            note={note}
+            onContentChange={(content) => notesState.setContent(id, content)}
+          />
         );
       })}
     </div>
