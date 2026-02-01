@@ -25,3 +25,6 @@ export const setNoteContent = (id: string, content: string) =>
 
 export const setNoteColor = (id: string, color: Color) =>
   store.setColor(id, color);
+
+export const moveNote = (id: string, delta: Point) =>
+  store.moveNote(id, delta);

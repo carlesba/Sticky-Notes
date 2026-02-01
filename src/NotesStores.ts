@@ -85,4 +85,17 @@ export class NotesStore {
   setContent(id: string, content: string) {
     this.updateNote(id, (n) => ({ ...n, content }));
   }
+
+  moveNote(id: string, delta: Point) {
+    this.updateNote(id, (n) => ({
+      ...n,
+      frame: {
+        ...n.frame,
+        position: {
+          x: n.frame.position.x + delta.x,
+          y: n.frame.position.y + delta.y,
+        },
+      },
+    }));
+  }
 }

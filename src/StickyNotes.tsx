@@ -2,7 +2,7 @@ import { DragElement } from "./dnd";
 import { generateId } from "./Id";
 import { NotesBoard } from "./NotesBoard";
 import { NoteView, focusOnNote } from "./NoteView";
-import { createNote, useNoteStore } from "./useNotesStore";
+import { createNote, moveNote, useNoteStore } from "./useNotesStore";
 
 export function StickyNotes() {
   const ids = useNoteStore((s) => s.ids);
@@ -21,7 +21,7 @@ export function StickyNotes() {
           key={id}
           id={id}
           onDrop={(delta) => {
-            console.log("foo");
+            moveNote(id, delta);
           }}
         >
           <NoteView key={id} id={id} />
