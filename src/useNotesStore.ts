@@ -1,6 +1,7 @@
 import { useRef, useSyncExternalStore } from "react";
 import { NotesStore } from "./NotesStores";
-import type { Color, Point } from "./Notes";
+import type { Color } from "./Notes";
+import type { Point } from "./Geometry";
 
 const store = new NotesStore();
 

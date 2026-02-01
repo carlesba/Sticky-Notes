@@ -30,6 +30,9 @@ export function NoteView(props: { id: string }) {
         className="w-full h-full min-h-full bg-transparent resize-none outline-none p-2 field-sizing-content"
         value={note.content}
         onChange={(e) => setNoteContent(props.id, e.target.value)}
+        onClick={(event) => {
+          event.stopPropagation();
+        }}
       />
     </div>
   );

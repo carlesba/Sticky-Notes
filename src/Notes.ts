@@ -1,11 +1,6 @@
+import type { Point, Size } from "./Geometry";
+
 export type Color = "yellow" | "blue";
-
-export type Point = { x: number; y: number };
-
-export type Size = {
-  width: number;
-  height: number;
-};
 
 export type NoteFrame = {
   position: Point;

@@ -1,3 +1,4 @@
+import { DragElement } from "./dnd";
 import { generateId } from "./Id";
 import { NotesBoard } from "./NotesBoard";
 import { NoteView, focusOnNote } from "./NoteView";
@@ -16,7 +17,15 @@ export function StickyNotes() {
       }}
     >
       {ids.map((id) => (
-        <NoteView key={id} id={id} />
+        <DragElement
+          key={id}
+          id={id}
+          onDrop={(delta) => {
+            console.log("foo");
+          }}
+        >
+          <NoteView key={id} id={id} />
+        </DragElement>
       ))}
     </NotesBoard>
   );

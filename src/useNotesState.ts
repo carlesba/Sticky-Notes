@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { type Color, type Note, type Point, type Size } from "./Notes";
+import { type Color, type Note } from "./Notes";
+import type { Point, Size } from "./Geometry";
 import { type IdGenerator } from "./Id";
 
 const DEFAULT_DIMENSIONS: Size = {
