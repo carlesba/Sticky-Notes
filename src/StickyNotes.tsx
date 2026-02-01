@@ -2,7 +2,8 @@ import { DragElement } from "./dnd";
 import { generateId } from "./Id";
 import { NotesBoard } from "./NotesBoard";
 import { NoteView, focusOnNote } from "./NoteView";
-import { createNote, moveNote, useNoteStore } from "./useNotesStore";
+import { TrashArea } from "./TrashArea";
+import { createNote, moveNote, removeNote, useNoteStore } from "./useNotesStore";
 
 export function StickyNotes() {
   const ids = useNoteStore((s) => s.ids);
@@ -20,13 +21,18 @@ export function StickyNotes() {
         <DragElement
           key={id}
           id={id}
-          onDrop={(delta) => {
-            moveNote(id, delta);
+          onDrop={(delta, droppedOnAreaId) => {
+            if (droppedOnAreaId === "trash") {
+              removeNote(id);
+            } else {
+              moveNote(id, delta);
+            }
           }}
         >
           <NoteView key={id} id={id} />
         </DragElement>
       ))}
+      <TrashArea />
     </NotesBoard>
   );
 }
