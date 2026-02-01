@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import type { Color } from "./Notes";
-import { resizeNote, setNoteContent, useNoteStore } from "./useNotesStore";
+import { useGetNotesStore, useSelectNoteStore } from "./useNotesStore";
 import { NoteResize } from "./NoteResize";
 
 const colorClasses: Record<Color, string> = {
@@ -16,7 +16,8 @@ export const focusOnNote = (id: string) => {
 };
 
 export function NoteView(props: { id: string }) {
-  const note = useNoteStore((s) => s.noteFromId(props.id));
+  const note = useSelectNoteStore((s) => s.noteFromId(props.id));
+  const store = useGetNotesStore();
   const elRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -37,7 +38,7 @@ export function NoteView(props: { id: string }) {
       <textarea
         className="w-full h-full min-h-full bg-transparent resize-none outline-none p-2 field-sizing-content"
         value={note.content}
-        onChange={(e) => setNoteContent(props.id, e.target.value)}
+        onChange={(e) => store.setContent(props.id, e.target.value)}
       />
       <NoteResize
         width={note.frame.size.width}
@@ -49,7 +50,7 @@ export function NoteView(props: { id: string }) {
           }
         }}
         onResizeDone={(e) => {
-          resizeNote(props.id, e);
+          store.resizeNote(props.id, e);
         }}
       />
     </div>

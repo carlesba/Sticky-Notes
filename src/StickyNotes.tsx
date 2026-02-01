@@ -3,15 +3,16 @@ import { generateId } from "./Id";
 import { NotesBoard } from "./NotesBoard";
 import { NoteView, focusOnNote } from "./NoteView";
 import { TrashArea } from "./TrashArea";
-import { createNote, moveNote, removeNote, useNoteStore } from "./useNotesStore";
+import { useGetNotesStore, useSelectNoteStore } from "./useNotesStore";
 
 export function StickyNotes() {
-  const ids = useNoteStore((s) => s.ids);
+  const ids = useSelectNoteStore((s) => s.ids);
+  const store = useGetNotesStore();
   return (
     <NotesBoard
       onCreateNote={(position) => {
         const id = generateId();
-        createNote(id, position);
+        store.addNote(id, position);
         setTimeout(() => {
           focusOnNote(id);
         }, 200);
@@ -23,9 +24,9 @@ export function StickyNotes() {
           id={id}
           onDrop={(delta, droppedOnAreaId) => {
             if (droppedOnAreaId === "trash") {
-              removeNote(id);
+              store.removeNote(id);
             } else {
-              moveNote(id, delta);
+              store.moveNote(id, delta);
             }
           }}
         >
