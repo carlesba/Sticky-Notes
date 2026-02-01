@@ -86,6 +86,13 @@ export class NotesStore {
     this.updateNote(id, (n) => ({ ...n, content }));
   }
 
+  resizeNote(id: string, size: Size) {
+    this.updateNote(id, (n) => ({
+      ...n,
+      frame: { ...n.frame, size },
+    }));
+  }
+
   moveNote(id: string, delta: Point) {
     this.updateNote(id, (n) => ({
       ...n,

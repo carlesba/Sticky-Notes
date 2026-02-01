@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import type { Color } from "./Notes";
-import { setNoteContent, useNoteStore } from "./useNotesStore";
+import { resizeNote, setNoteContent, useNoteStore } from "./useNotesStore";
+import { NoteResize } from "./NoteResize";
 
 const colorClasses: Record<Color, string> = {
   yellow: "bg-amber-100",
@@ -15,10 +17,16 @@ export const focusOnNote = (id: string) => {
 
 export function NoteView(props: { id: string }) {
   const note = useNoteStore((s) => s.noteFromId(props.id));
+  const elRef = useRef<HTMLDivElement>(null);
+
   return (
     <div
+      ref={elRef}
       data-noteid={props.id}
       className={`absolute p-4 shadow-md ${colorClasses[note.color]}`}
+      onClick={(e) => {
+        e.stopPropagation();
+      }}
       style={{
         top: note.frame.position.y,
         left: note.frame.position.x,
@@ -30,8 +38,18 @@ export function NoteView(props: { id: string }) {
         className="w-full h-full min-h-full bg-transparent resize-none outline-none p-2 field-sizing-content"
         value={note.content}
         onChange={(e) => setNoteContent(props.id, e.target.value)}
-        onClick={(event) => {
-          event.stopPropagation();
+      />
+      <NoteResize
+        width={note.frame.size.width}
+        height={note.frame.size.height}
+        onResizeMove={(e) => {
+          if (elRef.current) {
+            elRef.current.style.width = `${e.width}px`;
+            elRef.current.style.minHeight = `${e.height}px`;
+          }
+        }}
+        onResizeDone={(e) => {
+          resizeNote(props.id, e);
         }}
       />
     </div>

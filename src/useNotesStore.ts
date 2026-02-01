@@ -1,7 +1,7 @@
 import { useRef, useSyncExternalStore } from "react";
 import { NotesStore } from "./NotesStores";
 import type { Color } from "./Notes";
-import type { Point } from "./Geometry";
+import type { Point, Size } from "./Geometry";
 
 const store = new NotesStore();
 
@@ -25,6 +25,9 @@ export const setNoteContent = (id: string, content: string) =>
 
 export const setNoteColor = (id: string, color: Color) =>
   store.setColor(id, color);
+
+export const resizeNote = (id: string, size: Size) =>
+  store.resizeNote(id, size);
 
 export const moveNote = (id: string, delta: Point) =>
   store.moveNote(id, delta);
