@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { DropArea } from "./dnd";
+import { DropArea } from "../dnd";
 
 export const TrashArea = () => {
   const [visible, setVisible] = useState(false);

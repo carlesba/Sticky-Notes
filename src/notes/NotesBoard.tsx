@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Point } from "./Geometry";
+import type { Point } from "@/Geometry";
 
 export function NotesBoard(props: {
   children: ReactNode[];

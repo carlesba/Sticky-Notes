@@ -1,5 +1,5 @@
 import type { Color, Note } from "./Notes";
-import type { Point, Size } from "./Geometry";
+import type { Point, Size } from "@/Geometry";
 
 const DEFAULT_DIMENSIONS: Size = {
   width: 300,

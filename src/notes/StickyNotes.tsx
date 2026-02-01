@@ -1,5 +1,5 @@
-import { DragElement } from "./dnd";
-import { generateId } from "./Id";
+import { DragElement } from "../dnd";
+import { generateId } from "@/Id";
 import { NotesBoard } from "./NotesBoard";
 import { NoteView, focusOnNote } from "./NoteView";
 import { TrashArea } from "./TrashArea";

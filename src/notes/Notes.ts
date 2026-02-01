@@ -1,4 +1,4 @@
-import type { Point, Size } from "./Geometry";
+import type { Point, Size } from "@/Geometry";
 
 export type Color = "yellow" | "blue";
 

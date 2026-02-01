@@ -1,8 +1,5 @@
 import "./index.css";
-import { NotesStore } from "./NotesStore";
-import { NotesStoreContext } from "./useNotesStore";
-import { ColorPicker } from "./ColorPicker";
-import { StickyNotes } from "./StickyNotes";
+import { NotesStore, NotesStoreContext, ColorPicker, StickyNotes } from "./notes";
 
 const STORAGE_KEY = "sticky-notes";
 
