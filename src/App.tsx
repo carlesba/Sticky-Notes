@@ -3,7 +3,28 @@ import { NotesStore } from "./NotesStore";
 import { NotesStoreContext } from "./useNotesStore";
 import { StickyNotes } from "./StickyNotes";
 
+const STORAGE_KEY = "sticky-notes";
+
 const store = new NotesStore();
+
+// Load from localStorage
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved) {
+  try {
+    store.load(JSON.parse(saved));
+  } catch {
+    // ignore corrupt data
+  }
+}
+
+let saveTimer: ReturnType<typeof setTimeout> | undefined;
+store.subscribe(() => {
+  clearTimeout(saveTimer);
+  // prevent hitting localstorage in excess
+  saveTimer = setTimeout(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store.toJSON()));
+  }, 500);
+});
 
 export function App() {
   return (

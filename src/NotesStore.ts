@@ -35,6 +35,16 @@ export class NotesStore {
     return this._notes;
   }
 
+  toJSON(): Note[] {
+    return this._ids.map((id) => this._notes.get(id)!);
+  }
+
+  load(notes: Note[]) {
+    this._notes = new Map(notes.map((n) => [n.id, n]));
+    this._ids = notes.map((n) => n.id);
+    this.emitChange();
+  }
+
   noteFromId(id: string) {
     const note = this.notes.get(id);
     if (!note) {
